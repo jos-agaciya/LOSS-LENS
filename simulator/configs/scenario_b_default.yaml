@@ -1,0 +1,13 @@
+# Generator B: top-down latent process (different from A) for misspecification tests
+name: scenario_b_default
+generator: B
+seed: 7
+start_date: "2025-04-01"
+n_days: 365
+n_feeders: 3
+metered_share: 0.10
+billing:
+  bimonthly_share: 0.35    # more staggered / bi-monthly cycles than A
+  p_estimated: 0.08
+  p_average: 0.04
+  p_locked: 0.03

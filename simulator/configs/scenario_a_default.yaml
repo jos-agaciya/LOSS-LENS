@@ -1,0 +1,8 @@
+# Generator A: bottom-up. Fixed seed => reproducible. Edit freely; unspecified keys use defaults in gridsim/common.py
+name: scenario_a_default
+generator: A
+seed: 42
+start_date: "2025-04-01"
+n_days: 365
+n_feeders: 3
+metered_share: 0.10        # 0.03 - 0.30

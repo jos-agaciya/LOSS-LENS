@@ -1,0 +1,10 @@
+[project]
+name = "gridsim"
+version = "0.1.0"
+description = "Grid physics (technical loss, unmetered load) and synthetic feeder simulator with ground truth"
+requires-python = ">=3.10"
+dependencies = ["numpy", "pandas", "pyarrow", "pyyaml"]
+[project.optional-dependencies]
+dev = ["pytest"]
+[tool.setuptools]
+packages = ["gridsim"]

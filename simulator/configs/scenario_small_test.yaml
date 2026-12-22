@@ -1,0 +1,8 @@
+name: small_test
+generator: A
+seed: 1
+n_days: 120
+burn_in_days: 60
+n_feeders: 2
+transformers_per_feeder: [5, 8]
+metered_share: 0.20
