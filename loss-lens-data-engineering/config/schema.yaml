@@ -1,0 +1,13 @@
+canonical_columns:
+  consumer_id: ["consumer_id", "consumer", "customer_id", "id_consumer"]
+  transformer_id: ["transformer_id", "transformer", "dtr_id", "dtr"]
+  feeder_id: ["feeder_id", "feeder", "feeder_code"]
+  billing_start: ["billing_start", "bill_start", "period_start", "reading_start"]
+  billing_end: ["billing_end", "bill_end", "period_end", "reading_end"]
+  billed_kwh: ["billed_kwh", "billed_energy", "units", "energy_kwh", "consumption_kwh"]
+  reading_type: ["reading_type", "read_type", "status"]
+  consumer_class: ["consumer_class", "tariff_class", "class"]
+  feeder_input_kwh: ["feeder_input_kwh", "feeder_input_energy", "input_kwh"]
+  metered_status: ["metered_status", "metered", "meter_status"]
+  smart_meter_profile: ["smart_meter_profile", "daily_load_profile", "load_profile"]
+  asset_rating: ["asset_rating", "transformer_rating", "rated_kva", "capacity_kva"]

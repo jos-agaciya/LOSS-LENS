@@ -1,0 +1,22 @@
+pipeline_version: "1.0.0"
+input: "data/simulated/simulated_billing.csv"
+format: "csv"
+source_type: "simulated"
+topology: "data/simulated/simulated_topology.csv"
+profiles: "data/simulated/simulated_profiles.json"
+target_window:
+  start: "2025-04-01"
+  end: "2025-06-30"
+proration:
+  method: "profile_then_uniform"
+  conservation_tolerance_kwh: 0.001
+  unknown_profile_uncertainty_kwh: 0.20
+  profile_uncertainty: 0.10
+  catch_up_uncertainty: 0.25
+quality:
+  spike_z_threshold: 3.0
+  zero_consumption_threshold_kwh: 0.001
+  large_change_factor: 5.0
+  mapping_persistent_windows: 3
+  mapping_residual_threshold_kwh: 50.0
+output: "data"

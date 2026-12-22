@@ -1,0 +1,7 @@
+consumer_id,transformer_id,feeder_id,valid_from,valid_to,source_record,mapping_confidence
+C001,TR001,FD001,2024-01-01,2026-12-31,synthetic_fixture,true
+C002,TR001,FD001,2024-01-01,2026-12-31,synthetic_fixture,true
+C003,TR002,FD001,2024-01-01,2026-12-31,synthetic_fixture,true
+C004,TR003,FD002,2024-01-01,2025-03-31,synthetic_fixture,true
+C004,TR004,FD002,2025-04-01,2026-12-31,synthetic_fixture,true
+C005,TR003,FD002,2024-01-01,2026-12-31,synthetic_fixture,true

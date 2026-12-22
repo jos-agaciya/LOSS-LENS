@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "loss-lens-data"
+version = "0.1.0"
+description = "Loss-LENS data engineering and data-quality pipeline"
+requires-python = ">=3.10"
+dependencies = [
+  "pandas>=2.0",
+  "pyarrow>=14",
+  "PyYAML>=6",
+  "pydantic>=2",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "openpyxl>=3.1"]
+
+[project.scripts]
+loss-lens = "loss_lens_data.pipeline.runner:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"

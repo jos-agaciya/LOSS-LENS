@@ -1,0 +1,6 @@
+consumer_id,transformer_id,feeder_id,billing_start,billing_end,billed_kwh,reading_type,consumer_class,smart_meter_available,dtr_metered
+C001,TR001,FD001,2025-04-01,2025-06-30,900,normal,residential,true,false
+C002,TR001,FD001,2025-04-01,2025-06-30,450,estimated,residential,true,false
+C003,TR002,FD001,2025-05-01,2025-06-30,620,average,agricultural,false,true
+C004,TR003,FD002,2025-04-15,2025-05-14,300,locked,commercial,false,false
+C005,TR003,FD002,2025-04-01,2025-06-30,240,catch-up,commercial,false,false

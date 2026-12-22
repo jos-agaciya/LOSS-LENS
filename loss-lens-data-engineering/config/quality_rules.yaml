@@ -1,0 +1,14 @@
+bad_read:
+  estimated_reading_types: ["estimated", "est.", "estimate"]
+  average_reading_types: ["average", "avg"]
+  locked_reading_types: ["locked", "lock"]
+  catch_up_reading_types: ["catch-up", "catchup", "arrears", "back-bill"]
+  zero_consumption_threshold_kwh: 0.001
+  negative_invalid_threshold_kwh: 0.0
+  large_change_factor: 5.0
+  spike_z_threshold: 3.0
+  inconsistent_duration_days: 1
+mapping:
+  minimum_observations: 3
+  residual_threshold_kwh: 50.0
+  rolling_window_days: 90
