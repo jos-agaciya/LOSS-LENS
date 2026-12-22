@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+data/database/
+data/runs/
+data/evidence/
+*.db
+
+backups/
+*.log
+.coverage
