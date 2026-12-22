@@ -1,0 +1,6057 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "LOSS-LENS Odisha",
+    "version": "1.1.0"
+  },
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Health",
+        "operationId": "health_api_v1_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_Health_"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/feeders": {
+      "get": {
+        "tags": [
+          "feeders"
+        ],
+        "summary": "List Feeders",
+        "description": " Allowed roles - ADMIN, ANALYST, AUDITOR, DESK_OFFICER, ENGINEERING_OFFICER, REGISTRY_OFFICER, VIEWER, VIGILANCE_OFFICER",
+        "operationId": "list_feeders_api_v1_feeders_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Run Id"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Page Size"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "rank",
+              "title": "Sort"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_list_FeederRead__"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid token"
+          },
+          "403": {
+            "description": "Role or team denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State, version, integrity or reconciliation conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/feeders/{feeder_id}": {
+      "get": {
+        "tags": [
+          "feeders"
+        ],
+        "summary": "Feeder Detail",
+        "description": " Allowed roles - ADMIN, ANALYST, AUDITOR, DESK_OFFICER, ENGINEERING_OFFICER, REGISTRY_OFFICER, VIEWER, VIGILANCE_OFFICER",
+        "operationId": "feeder_detail_api_v1_feeders__feeder_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "feeder_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Feeder Id"
+            }
+          },
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_FeederRead_"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid token"
+          },
+          "403": {
+            "description": "Role or team denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State, version, integrity or reconciliation conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/feeders/{feeder_id}/transformers": {
+      "get": {
+        "tags": [
+          "feeders"
+        ],
+        "summary": "Feeder Transformers",
+        "description": " Allowed roles - ADMIN, ANALYST, AUDITOR, DESK_OFFICER, ENGINEERING_OFFICER, REGISTRY_OFFICER, VIEWER, VIGILANCE_OFFICER",
+        "operationId": "feeder_transformers_api_v1_feeders__feeder_id__transformers_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "feeder_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Feeder Id"
+            }
+          },
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_list_TransformerRead__"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid token"
+          },
+          "403": {
+            "description": "Role or team denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State, version, integrity or reconciliation conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/feeders/{feeder_id}/trend": {
+      "get": {
+        "tags": [
+          "feeders"
+        ],
+        "summary": "Feeder Trend",
+        "description": " Allowed roles - ADMIN, ANALYST, AUDITOR, DESK_OFFICER, ENGINEERING_OFFICER, REGISTRY_OFFICER, VIEWER, VIGILANCE_OFFICER",
+        "operationId": "feeder_trend_api_v1_feeders__feeder_id__trend_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "feeder_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Feeder Id"
+            }
+          },
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_list_Trend__"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid token"
+          },
+          "403": {
+            "description": "Role or team denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State, version, integrity or reconciliation conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/transformers": {
+      "get": {
+        "tags": [
+          "transformers"
+        ],
+        "summary": "List Transformers",
+        "description": " Allowed roles - ADMIN, ANALYST, AUDITOR, DESK_OFFICER, ENGINEERING_OFFICER, REGISTRY_OFFICER, VIEWER, VIGILANCE_OFFICER",
+        "operationId": "list_transformers_api_v1_transformers_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Run Id"
+            }
+          },
+          {
+            "name": "feeder_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Feeder Id"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Page Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_list_TransformerRead__"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid token"
+          },
+          "403": {
+            "description": "Role or team denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State, version, integrity or reconciliation conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/transformers/{dtr_id}": {
+      "get": {
+        "tags": [
+          "transformers"
+        ],
+        "summary": "Transformer Detail",
+        "description": " Allowed roles - ADMIN, ANALYST, AUDITOR, DESK_OFFICER, ENGINEERING_OFFICER, REGISTRY_OFFICER, VIEWER, VIGILANCE_OFFICER",
+        "operationId": "transformer_detail_api_v1_transformers__dtr_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "dtr_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Dtr Id"
+            }
+          },
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_TransformerRead_"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid token"
+          },
+          "403": {
+            "description": "Role or team denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State, version, integrity or reconciliation conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/transformers/{dtr_id}/history": {
+      "get": {
+        "tags": [
+          "transformers"
+        ],
+        "summary": "Transformer History",
+        "description": " Allowed roles - ADMIN, ANALYST, AUDITOR, DESK_OFFICER, ENGINEERING_OFFICER, REGISTRY_OFFICER, VIEWER, VIGILANCE_OFFICER",
+        "operationId": "transformer_history_api_v1_transformers__dtr_id__history_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "dtr_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Dtr Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_list_TransformerRead__"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid token"
+          },
+          "403": {
+            "description": "Role or team denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State, version, integrity or reconciliation conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/transformers/{dtr_id}/explanations": {
+      "get": {
+        "tags": [
+          "transformers"
+        ],
+        "summary": "Transformer Explanations",
+        "description": " Allowed roles - ADMIN, ANALYST, AUDITOR, DESK_OFFICER, ENGINEERING_OFFICER, REGISTRY_OFFICER, VIEWER, VIGILANCE_OFFICER",
+        "operationId": "transformer_explanations_api_v1_transformers__dtr_id__explanations_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "dtr_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Dtr Id"
+            }
+          },
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_Explanation_"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid token"
+          },
+          "403": {
+            "description": "Role or team denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State, version, integrity or reconciliation conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/queues": {
+      "get": {
+        "tags": [
+          "queues"
+        ],
+        "summary": "Queues",
+        "description": " Allowed roles - ADMIN, ANALYST, AUDITOR, DESK_OFFICER, ENGINEERING_OFFICER, REGISTRY_OFFICER, VIGILANCE_OFFICER",
+        "operationId": "queues_api_v1_queues_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "team",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Team"
+            }
+          },
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_list_Queue__"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid token"
+          },
+          "403": {
+            "description": "Role or team denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State, version, integrity or reconciliation conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/queues/{team}": {
+      "get": {
+        "tags": [
+          "queues"
+        ],
+        "summary": "Queue Team",
+        "description": " Allowed roles - ADMIN, ANALYST, AUDITOR, DESK_OFFICER, ENGINEERING_OFFICER, REGISTRY_OFFICER, VIGILANCE_OFFICER",
+        "operationId": "queue_team_api_v1_queues__team__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "team",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Team"
+            }
+          },
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_list_Queue__"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid token"
+          },
+          "403": {
+            "description": "Role or team denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State, version, integrity or reconciliation conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/inspections": {
+      "get": {
+        "tags": [
+          "inspections"
+        ],
+        "summary": "Inspections",
+        "description": " Allowed roles - ADMIN, ANALYST, AUDITOR, DESK_OFFICER, ENGINEERING_OFFICER, REGISTRY_OFFICER, VIEWER, VIGILANCE_OFFICER",
+        "operationId": "inspections_api_v1_inspections_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Run Id"
+            }
+          },
+          {
+            "name": "feeder_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Feeder Id"
+            }
+          },
+          {
+            "name": "minimum_expected_value",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Minimum Expected Value"
+            }
+          },
+          {
+            "name": "minimum_confidence",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Minimum Confidence"
+            }
+          },
+          {
+            "name": "include_abstained",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true,
+              "title": "Include Abstained"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_list_InspectionRead__"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid token"
+          },
+          "403": {
+            "description": "Role or team denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State, version, integrity or reconciliation conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/meter-next": {
+      "get": {
+        "tags": [
+          "meter-next"
+        ],
+        "summary": "Meter Next",
+        "description": " Allowed roles - ADMIN, ANALYST, AUDITOR, DESK_OFFICER, ENGINEERING_OFFICER, REGISTRY_OFFICER, VIEWER, VIGILANCE_OFFICER",
+        "operationId": "meter_next_api_v1_meter_next_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "feeder_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Feeder Id"
+            }
+          },
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Run Id"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Page Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_list_MeterNextRead__"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid token"
+          },
+          "403": {
+            "description": "Role or team denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State, version, integrity or reconciliation conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/evaluation": {
+      "get": {
+        "tags": [
+          "evaluation"
+        ],
+        "summary": "Evaluation",
+        "description": " Allowed roles - ADMIN, ANALYST, AUDITOR, DESK_OFFICER, ENGINEERING_OFFICER, REGISTRY_OFFICER, VIEWER, VIGILANCE_OFFICER",
+        "operationId": "evaluation_api_v1_evaluation_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_EvaluationRead_"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid token"
+          },
+          "403": {
+            "description": "Role or team denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State, version, integrity or reconciliation conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/evaluation/baselines": {
+      "get": {
+        "tags": [
+          "evaluation"
+        ],
+        "summary": "Baselines",
+        "description": " Allowed roles - ADMIN, ANALYST, AUDITOR, DESK_OFFICER, ENGINEERING_OFFICER, REGISTRY_OFFICER, VIEWER, VIGILANCE_OFFICER",
+        "operationId": "baselines_api_v1_evaluation_baselines_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_Baselines_"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid token"
+          },
+          "403": {
+            "description": "Role or team denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State, version, integrity or reconciliation conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/evaluation/coverage": {
+      "get": {
+        "tags": [
+          "evaluation"
+        ],
+        "summary": "Coverage",
+        "description": " Allowed roles - ADMIN, ANALYST, AUDITOR, DESK_OFFICER, ENGINEERING_OFFICER, REGISTRY_OFFICER, VIEWER, VIGILANCE_OFFICER",
+        "operationId": "coverage_api_v1_evaluation_coverage_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_Coverage_"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid token"
+          },
+          "403": {
+            "description": "Role or team denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State, version, integrity or reconciliation conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/data-quality": {
+      "get": {
+        "tags": [
+          "data-quality"
+        ],
+        "summary": "Data Quality",
+        "description": " Allowed roles - ADMIN, ANALYST, AUDITOR, DESK_OFFICER, ENGINEERING_OFFICER, REGISTRY_OFFICER, VIEWER, VIGILANCE_OFFICER",
+        "operationId": "data_quality_api_v1_data_quality_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_list_DataQualityRead__"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid token"
+          },
+          "403": {
+            "description": "Role or team denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State, version, integrity or reconciliation conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/data-quality/{feeder_id}": {
+      "get": {
+        "tags": [
+          "data-quality"
+        ],
+        "summary": "Feeder Quality",
+        "description": " Allowed roles - ADMIN, ANALYST, AUDITOR, DESK_OFFICER, ENGINEERING_OFFICER, REGISTRY_OFFICER, VIEWER, VIGILANCE_OFFICER",
+        "operationId": "feeder_quality_api_v1_data_quality__feeder_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "feeder_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Feeder Id"
+            }
+          },
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_DataQualityRead_"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid token"
+          },
+          "403": {
+            "description": "Role or team denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State, version, integrity or reconciliation conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pipeline/run": {
+      "post": {
+        "tags": [
+          "pipeline"
+        ],
+        "summary": "Start Pipeline",
+        "description": " Allowed roles - ADMIN, ANALYST",
+        "operationId": "start_pipeline_api_v1_pipeline_run_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PipelineRunRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_Accepted_"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Adapter unavailable"
+          },
+          "401": {
+            "description": "Missing or invalid token"
+          },
+          "403": {
+            "description": "Role or team denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State, version, integrity or reconciliation conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/pipeline/runs": {
+      "get": {
+        "tags": [
+          "pipeline"
+        ],
+        "summary": "List Runs",
+        "description": " Allowed roles - ADMIN, ANALYST, AUDITOR, DESK_OFFICER, ENGINEERING_OFFICER, REGISTRY_OFFICER, VIEWER, VIGILANCE_OFFICER",
+        "operationId": "list_runs_api_v1_pipeline_runs_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Page Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_list_PipelineRunRead__"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid token"
+          },
+          "403": {
+            "description": "Role or team denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State, version, integrity or reconciliation conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pipeline/runs/{run_id}": {
+      "get": {
+        "tags": [
+          "pipeline"
+        ],
+        "summary": "Run Detail",
+        "description": " Allowed roles - ADMIN, ANALYST, AUDITOR, DESK_OFFICER, ENGINEERING_OFFICER, REGISTRY_OFFICER, VIEWER, VIGILANCE_OFFICER",
+        "operationId": "run_detail_api_v1_pipeline_runs__run_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_PipelineRunRead_"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid token"
+          },
+          "403": {
+            "description": "Role or team denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State, version, integrity or reconciliation conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pipeline/runs/{run_id}/manifest": {
+      "get": {
+        "tags": [
+          "pipeline"
+        ],
+        "summary": "Run Manifest",
+        "description": " Allowed roles - ADMIN, ANALYST, AUDITOR, DESK_OFFICER, ENGINEERING_OFFICER, REGISTRY_OFFICER, VIEWER, VIGILANCE_OFFICER",
+        "operationId": "run_manifest_api_v1_pipeline_runs__run_id__manifest_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_Manifest_"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid token"
+          },
+          "403": {
+            "description": "Role or team denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State, version, integrity or reconciliation conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tickets": {
+      "get": {
+        "tags": [
+          "tickets"
+        ],
+        "summary": "List Tickets",
+        "description": " Allowed roles - ADMIN, ANALYST, AUDITOR, DESK_OFFICER, ENGINEERING_OFFICER, REGISTRY_OFFICER, VIGILANCE_OFFICER",
+        "operationId": "list_tickets_api_v1_tickets_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "name": "team",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Team"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_list_TicketRead__"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid token"
+          },
+          "403": {
+            "description": "Role or team denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State, version, integrity or reconciliation conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "tickets"
+        ],
+        "summary": "Create Ticket",
+        "description": " Allowed roles - ADMIN, ANALYST, DESK_OFFICER, ENGINEERING_OFFICER, REGISTRY_OFFICER, VIGILANCE_OFFICER",
+        "operationId": "create_ticket_api_v1_tickets_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TicketCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_TicketRead_"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid token"
+          },
+          "403": {
+            "description": "Role or team denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State, version, integrity or reconciliation conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tickets/{ticket_id}": {
+      "get": {
+        "tags": [
+          "tickets"
+        ],
+        "summary": "Get Ticket",
+        "description": " Allowed roles - ADMIN, ANALYST, AUDITOR, DESK_OFFICER, ENGINEERING_OFFICER, REGISTRY_OFFICER, VIGILANCE_OFFICER",
+        "operationId": "get_ticket_api_v1_tickets__ticket_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ticket_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Ticket Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_TicketRead_"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid token"
+          },
+          "403": {
+            "description": "Role or team denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State, version, integrity or reconciliation conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "tickets"
+        ],
+        "summary": "Update Ticket",
+        "description": " Allowed roles - ADMIN, ANALYST, DESK_OFFICER, ENGINEERING_OFFICER, REGISTRY_OFFICER, VIGILANCE_OFFICER",
+        "operationId": "update_ticket_api_v1_tickets__ticket_id__patch",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ticket_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Ticket Id"
+            }
+          },
+          {
+            "name": "if-match",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TicketUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_TicketRead_"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid token"
+          },
+          "403": {
+            "description": "Role or team denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State, version, integrity or reconciliation conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tickets/{ticket_id}/intervention": {
+      "post": {
+        "tags": [
+          "tickets"
+        ],
+        "summary": "Intervene",
+        "description": " Allowed roles - ADMIN, ANALYST, DESK_OFFICER, ENGINEERING_OFFICER, REGISTRY_OFFICER, VIGILANCE_OFFICER",
+        "operationId": "intervene_api_v1_tickets__ticket_id__intervention_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ticket_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Ticket Id"
+            }
+          },
+          {
+            "name": "if-match",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_intervene_api_v1_tickets__ticket_id__intervention_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_TicketRead_"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid token"
+          },
+          "403": {
+            "description": "Role or team denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State, version, integrity or reconciliation conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tickets/{ticket_id}/evidence": {
+      "post": {
+        "tags": [
+          "tickets"
+        ],
+        "summary": "Upload Evidence",
+        "description": " Allowed roles - ADMIN, ANALYST, DESK_OFFICER, ENGINEERING_OFFICER, REGISTRY_OFFICER, VIGILANCE_OFFICER",
+        "operationId": "upload_evidence_api_v1_tickets__ticket_id__evidence_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ticket_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Ticket Id"
+            }
+          },
+          {
+            "name": "if-match",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_upload_evidence_api_v1_tickets__ticket_id__evidence_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_Attachment_"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "File too large"
+          },
+          "401": {
+            "description": "Missing or invalid token"
+          },
+          "403": {
+            "description": "Role or team denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State, version, integrity or reconciliation conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "tickets"
+        ],
+        "summary": "Evidence List",
+        "description": " Allowed roles - ADMIN, ANALYST, AUDITOR, DESK_OFFICER, ENGINEERING_OFFICER, REGISTRY_OFFICER, VIGILANCE_OFFICER",
+        "operationId": "evidence_list_api_v1_tickets__ticket_id__evidence_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ticket_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Ticket Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_list_Attachment__"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid token"
+          },
+          "403": {
+            "description": "Role or team denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State, version, integrity or reconciliation conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tickets/{ticket_id}/evidence/{evidence_id}": {
+      "get": {
+        "tags": [
+          "tickets"
+        ],
+        "summary": "Download Evidence",
+        "description": " Allowed roles - ADMIN, ANALYST, AUDITOR, DESK_OFFICER, ENGINEERING_OFFICER, REGISTRY_OFFICER, VIGILANCE_OFFICER",
+        "operationId": "download_evidence_api_v1_tickets__ticket_id__evidence__evidence_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ticket_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Ticket Id"
+            }
+          },
+          {
+            "name": "evidence_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Evidence Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid token"
+          },
+          "403": {
+            "description": "Role or team denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State, version, integrity or reconciliation conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tickets/{ticket_id}/verify": {
+      "post": {
+        "tags": [
+          "tickets"
+        ],
+        "summary": "Request Verification",
+        "description": " Allowed roles - ADMIN, ANALYST, DESK_OFFICER, ENGINEERING_OFFICER, REGISTRY_OFFICER, VIGILANCE_OFFICER",
+        "operationId": "request_verification_api_v1_tickets__ticket_id__verify_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ticket_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Ticket Id"
+            }
+          },
+          {
+            "name": "if-match",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_TicketRead_"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid token"
+          },
+          "403": {
+            "description": "Role or team denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State, version, integrity or reconciliation conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tickets/{ticket_id}/close": {
+      "post": {
+        "tags": [
+          "tickets"
+        ],
+        "summary": "Close Ticket",
+        "description": " Allowed roles - ADMIN, ANALYST",
+        "operationId": "close_ticket_api_v1_tickets__ticket_id__close_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ticket_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Ticket Id"
+            }
+          },
+          {
+            "name": "if-match",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_close_ticket_api_v1_tickets__ticket_id__close_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_TicketRead_"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid token"
+          },
+          "403": {
+            "description": "Role or team denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State, version, integrity or reconciliation conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tickets/{ticket_id}/reopen": {
+      "post": {
+        "tags": [
+          "tickets"
+        ],
+        "summary": "Reopen Ticket",
+        "description": " Allowed roles - ADMIN, ANALYST",
+        "operationId": "reopen_ticket_api_v1_tickets__ticket_id__reopen_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ticket_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Ticket Id"
+            }
+          },
+          {
+            "name": "if-match",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_reopen_ticket_api_v1_tickets__ticket_id__reopen_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_TicketRead_"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid token"
+          },
+          "403": {
+            "description": "Role or team denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State, version, integrity or reconciliation conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/adjusted-loss": {
+      "get": {
+        "tags": [
+          "adjusted-loss"
+        ],
+        "summary": "Adjusted Loss",
+        "description": " Allowed roles - ADMIN, ANALYST, AUDITOR, DESK_OFFICER, ENGINEERING_OFFICER, REGISTRY_OFFICER, VIEWER, VIGILANCE_OFFICER",
+        "operationId": "adjusted_loss_api_v1_adjusted_loss_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_AdjustedLossRead_"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid token"
+          },
+          "403": {
+            "description": "Role or team denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State, version, integrity or reconciliation conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/adjusted-loss/{feeder_id}": {
+      "get": {
+        "tags": [
+          "adjusted-loss"
+        ],
+        "summary": "Feeder Adjusted Loss",
+        "description": " Allowed roles - ADMIN, ANALYST, AUDITOR, DESK_OFFICER, ENGINEERING_OFFICER, REGISTRY_OFFICER, VIEWER, VIGILANCE_OFFICER",
+        "operationId": "feeder_adjusted_loss_api_v1_adjusted_loss__feeder_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "feeder_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Feeder Id"
+            }
+          },
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_AdjustedLossRead_"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid token"
+          },
+          "403": {
+            "description": "Role or team denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State, version, integrity or reconciliation conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/audit": {
+      "get": {
+        "tags": [
+          "audit"
+        ],
+        "summary": "Audit List",
+        "description": " Allowed roles - ADMIN, AUDITOR",
+        "operationId": "audit_list_api_v1_audit_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "resource_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Resource Type"
+            }
+          },
+          {
+            "name": "resource_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Resource Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_list_AuditRead__"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid token"
+          },
+          "403": {
+            "description": "Role or team denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State, version, integrity or reconciliation conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/audit/{resource_type}/{resource_id}": {
+      "get": {
+        "tags": [
+          "audit"
+        ],
+        "summary": "Audit Resource",
+        "description": " Allowed roles - ADMIN, AUDITOR",
+        "operationId": "audit_resource_api_v1_audit__resource_type___resource_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "resource_type",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Resource Type"
+            }
+          },
+          {
+            "name": "resource_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Resource Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_list_AuditRead__"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid token"
+          },
+          "403": {
+            "description": "Role or team denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State, version, integrity or reconciliation conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Login",
+        "operationId": "login_api_v1_auth_login_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_Token_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/me": {
+      "get": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Me",
+        "description": " Allowed roles - ADMIN, ANALYST, AUDITOR, DESK_OFFICER, ENGINEERING_OFFICER, REGISTRY_OFFICER, VIEWER, VIGILANCE_OFFICER",
+        "operationId": "me_api_v1_auth_me_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_UserRead_"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid token"
+          },
+          "403": {
+            "description": "Role or team denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State, version, integrity or reconciliation conflict"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/demo/status": {
+      "get": {
+        "tags": [
+          "demo"
+        ],
+        "summary": "Demo Status",
+        "description": " Allowed roles - ADMIN",
+        "operationId": "demo_status_api_v1_demo_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_Demo_"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid token"
+          },
+          "403": {
+            "description": "Role or team denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State, version, integrity or reconciliation conflict"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Accepted": {
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "title": "Run Id"
+          },
+          "status": {
+            "$ref": "#/components/schemas/PipelineStatus"
+          }
+        },
+        "type": "object",
+        "required": [
+          "run_id",
+          "status"
+        ],
+        "title": "Accepted"
+      },
+      "AdjustedLossRead": {
+        "properties": {
+          "feeder_id": {
+            "type": "string",
+            "title": "Feeder Id"
+          },
+          "original_atc_loss_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Original Atc Loss Pct"
+          },
+          "original_input_energy_kwh": {
+            "type": "number",
+            "title": "Original Input Energy Kwh"
+          },
+          "original_billed_energy_kwh": {
+            "type": "number",
+            "title": "Original Billed Energy Kwh"
+          },
+          "original_collection_efficiency_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Original Collection Efficiency Pct"
+          },
+          "identified_energy_gaps_kwh": {
+            "type": "number",
+            "title": "Identified Energy Gaps Kwh"
+          },
+          "desk_energy_kwh": {
+            "type": "number",
+            "title": "Desk Energy Kwh"
+          },
+          "engineering_energy_kwh": {
+            "type": "number",
+            "title": "Engineering Energy Kwh"
+          },
+          "registry_energy_kwh": {
+            "type": "number",
+            "title": "Registry Energy Kwh"
+          },
+          "open_vigilance_energy_kwh": {
+            "type": "number",
+            "title": "Open Vigilance Energy Kwh"
+          },
+          "energy_under_intervention_kwh": {
+            "type": "number",
+            "title": "Energy Under Intervention Kwh"
+          },
+          "blocked_energy_kwh": {
+            "type": "number",
+            "title": "Blocked Energy Kwh"
+          },
+          "unresolved_energy_kwh": {
+            "type": "number",
+            "title": "Unresolved Energy Kwh"
+          },
+          "verified_gap_reduction_kwh": {
+            "type": "number",
+            "title": "Verified Gap Reduction Kwh"
+          },
+          "remaining_unresolved_kwh": {
+            "type": "number",
+            "title": "Remaining Unresolved Kwh"
+          },
+          "tickets_by_status": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Tickets By Status"
+          },
+          "tickets_by_team": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Tickets By Team"
+          },
+          "warning": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Warning"
+          }
+        },
+        "type": "object",
+        "required": [
+          "feeder_id",
+          "original_atc_loss_pct",
+          "original_input_energy_kwh",
+          "original_billed_energy_kwh",
+          "original_collection_efficiency_pct",
+          "identified_energy_gaps_kwh",
+          "desk_energy_kwh",
+          "engineering_energy_kwh",
+          "registry_energy_kwh",
+          "open_vigilance_energy_kwh",
+          "energy_under_intervention_kwh",
+          "blocked_energy_kwh",
+          "unresolved_energy_kwh",
+          "verified_gap_reduction_kwh",
+          "remaining_unresolved_kwh",
+          "tickets_by_status",
+          "tickets_by_team"
+        ],
+        "title": "AdjustedLossRead"
+      },
+      "ApiResponse_Accepted_": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "data": {
+            "$ref": "#/components/schemas/Accepted"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta",
+            "default": {
+              "is_mock": false,
+              "schema_version": "1.0"
+            }
+          }
+        },
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "ApiResponse[Accepted]"
+      },
+      "ApiResponse_AdjustedLossRead_": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "data": {
+            "$ref": "#/components/schemas/AdjustedLossRead"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta",
+            "default": {
+              "is_mock": false,
+              "schema_version": "1.0"
+            }
+          }
+        },
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "ApiResponse[AdjustedLossRead]"
+      },
+      "ApiResponse_Attachment_": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "data": {
+            "$ref": "#/components/schemas/Attachment"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta",
+            "default": {
+              "is_mock": false,
+              "schema_version": "1.0"
+            }
+          }
+        },
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "ApiResponse[Attachment]"
+      },
+      "ApiResponse_Baselines_": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "data": {
+            "$ref": "#/components/schemas/Baselines"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta",
+            "default": {
+              "is_mock": false,
+              "schema_version": "1.0"
+            }
+          }
+        },
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "ApiResponse[Baselines]"
+      },
+      "ApiResponse_Coverage_": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "data": {
+            "$ref": "#/components/schemas/Coverage"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta",
+            "default": {
+              "is_mock": false,
+              "schema_version": "1.0"
+            }
+          }
+        },
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "ApiResponse[Coverage]"
+      },
+      "ApiResponse_DataQualityRead_": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "data": {
+            "$ref": "#/components/schemas/DataQualityRead"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta",
+            "default": {
+              "is_mock": false,
+              "schema_version": "1.0"
+            }
+          }
+        },
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "ApiResponse[DataQualityRead]"
+      },
+      "ApiResponse_Demo_": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "data": {
+            "$ref": "#/components/schemas/Demo"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta",
+            "default": {
+              "is_mock": false,
+              "schema_version": "1.0"
+            }
+          }
+        },
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "ApiResponse[Demo]"
+      },
+      "ApiResponse_EvaluationRead_": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "data": {
+            "$ref": "#/components/schemas/EvaluationRead"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta",
+            "default": {
+              "is_mock": false,
+              "schema_version": "1.0"
+            }
+          }
+        },
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "ApiResponse[EvaluationRead]"
+      },
+      "ApiResponse_Explanation_": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "data": {
+            "$ref": "#/components/schemas/Explanation"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta",
+            "default": {
+              "is_mock": false,
+              "schema_version": "1.0"
+            }
+          }
+        },
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "ApiResponse[Explanation]"
+      },
+      "ApiResponse_FeederRead_": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "data": {
+            "$ref": "#/components/schemas/FeederRead"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta",
+            "default": {
+              "is_mock": false,
+              "schema_version": "1.0"
+            }
+          }
+        },
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "ApiResponse[FeederRead]"
+      },
+      "ApiResponse_Health_": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "data": {
+            "$ref": "#/components/schemas/Health"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta",
+            "default": {
+              "is_mock": false,
+              "schema_version": "1.0"
+            }
+          }
+        },
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "ApiResponse[Health]"
+      },
+      "ApiResponse_Manifest_": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "data": {
+            "$ref": "#/components/schemas/Manifest"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta",
+            "default": {
+              "is_mock": false,
+              "schema_version": "1.0"
+            }
+          }
+        },
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "ApiResponse[Manifest]"
+      },
+      "ApiResponse_PipelineRunRead_": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "data": {
+            "$ref": "#/components/schemas/PipelineRunRead"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta",
+            "default": {
+              "is_mock": false,
+              "schema_version": "1.0"
+            }
+          }
+        },
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "ApiResponse[PipelineRunRead]"
+      },
+      "ApiResponse_TicketRead_": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "data": {
+            "$ref": "#/components/schemas/TicketRead"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta",
+            "default": {
+              "is_mock": false,
+              "schema_version": "1.0"
+            }
+          }
+        },
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "ApiResponse[TicketRead]"
+      },
+      "ApiResponse_Token_": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "data": {
+            "$ref": "#/components/schemas/Token"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta",
+            "default": {
+              "is_mock": false,
+              "schema_version": "1.0"
+            }
+          }
+        },
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "ApiResponse[Token]"
+      },
+      "ApiResponse_TransformerRead_": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "data": {
+            "$ref": "#/components/schemas/TransformerRead"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta",
+            "default": {
+              "is_mock": false,
+              "schema_version": "1.0"
+            }
+          }
+        },
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "ApiResponse[TransformerRead]"
+      },
+      "ApiResponse_UserRead_": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "data": {
+            "$ref": "#/components/schemas/UserRead"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta",
+            "default": {
+              "is_mock": false,
+              "schema_version": "1.0"
+            }
+          }
+        },
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "ApiResponse[UserRead]"
+      },
+      "ApiResponse_list_Attachment__": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/Attachment"
+            },
+            "type": "array",
+            "title": "Data"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta",
+            "default": {
+              "is_mock": false,
+              "schema_version": "1.0"
+            }
+          }
+        },
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "ApiResponse[list[Attachment]]"
+      },
+      "ApiResponse_list_AuditRead__": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/AuditRead"
+            },
+            "type": "array",
+            "title": "Data"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta",
+            "default": {
+              "is_mock": false,
+              "schema_version": "1.0"
+            }
+          }
+        },
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "ApiResponse[list[AuditRead]]"
+      },
+      "ApiResponse_list_DataQualityRead__": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/DataQualityRead"
+            },
+            "type": "array",
+            "title": "Data"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta",
+            "default": {
+              "is_mock": false,
+              "schema_version": "1.0"
+            }
+          }
+        },
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "ApiResponse[list[DataQualityRead]]"
+      },
+      "ApiResponse_list_FeederRead__": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/FeederRead"
+            },
+            "type": "array",
+            "title": "Data"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta",
+            "default": {
+              "is_mock": false,
+              "schema_version": "1.0"
+            }
+          }
+        },
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "ApiResponse[list[FeederRead]]"
+      },
+      "ApiResponse_list_InspectionRead__": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/InspectionRead"
+            },
+            "type": "array",
+            "title": "Data"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta",
+            "default": {
+              "is_mock": false,
+              "schema_version": "1.0"
+            }
+          }
+        },
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "ApiResponse[list[InspectionRead]]"
+      },
+      "ApiResponse_list_MeterNextRead__": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/MeterNextRead"
+            },
+            "type": "array",
+            "title": "Data"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta",
+            "default": {
+              "is_mock": false,
+              "schema_version": "1.0"
+            }
+          }
+        },
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "ApiResponse[list[MeterNextRead]]"
+      },
+      "ApiResponse_list_PipelineRunRead__": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/PipelineRunRead"
+            },
+            "type": "array",
+            "title": "Data"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta",
+            "default": {
+              "is_mock": false,
+              "schema_version": "1.0"
+            }
+          }
+        },
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "ApiResponse[list[PipelineRunRead]]"
+      },
+      "ApiResponse_list_Queue__": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/Queue"
+            },
+            "type": "array",
+            "title": "Data"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta",
+            "default": {
+              "is_mock": false,
+              "schema_version": "1.0"
+            }
+          }
+        },
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "ApiResponse[list[Queue]]"
+      },
+      "ApiResponse_list_TicketRead__": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/TicketRead"
+            },
+            "type": "array",
+            "title": "Data"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta",
+            "default": {
+              "is_mock": false,
+              "schema_version": "1.0"
+            }
+          }
+        },
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "ApiResponse[list[TicketRead]]"
+      },
+      "ApiResponse_list_TransformerRead__": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/TransformerRead"
+            },
+            "type": "array",
+            "title": "Data"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta",
+            "default": {
+              "is_mock": false,
+              "schema_version": "1.0"
+            }
+          }
+        },
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "ApiResponse[list[TransformerRead]]"
+      },
+      "ApiResponse_list_Trend__": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/Trend"
+            },
+            "type": "array",
+            "title": "Data"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta",
+            "default": {
+              "is_mock": false,
+              "schema_version": "1.0"
+            }
+          }
+        },
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "ApiResponse[list[Trend]]"
+      },
+      "Artifact": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "title": "File"
+          },
+          "sha256": {
+            "type": "string",
+            "title": "Sha256"
+          },
+          "rows": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rows"
+          },
+          "schema_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Schema Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file",
+          "sha256"
+        ],
+        "title": "Artifact"
+      },
+      "Attachment": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "sha256": {
+            "type": "string",
+            "title": "Sha256"
+          },
+          "original_filename": {
+            "type": "string",
+            "title": "Original Filename"
+          },
+          "uploaded_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Uploaded At"
+          },
+          "evidence_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evidence Type"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "sha256",
+          "original_filename"
+        ],
+        "title": "Attachment"
+      },
+      "AuditRead": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "actor_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actor Id"
+          },
+          "action": {
+            "type": "string",
+            "title": "Action"
+          },
+          "resource_type": {
+            "type": "string",
+            "title": "Resource Type"
+          },
+          "resource_id": {
+            "type": "string",
+            "title": "Resource Id"
+          },
+          "previous_state": {
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Previous State"
+          },
+          "new_state": {
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "New State"
+          },
+          "request_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Request Id"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Timestamp"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "actor_id",
+          "action",
+          "resource_type",
+          "resource_id",
+          "previous_state",
+          "new_state",
+          "request_id",
+          "timestamp"
+        ],
+        "title": "AuditRead"
+      },
+      "Baselines": {
+        "properties": {
+          "feeder_balance_baseline": {
+            "type": "object",
+            "title": "Feeder Balance Baseline"
+          },
+          "proportional_allocation_baseline": {
+            "type": "object",
+            "title": "Proportional Allocation Baseline"
+          },
+          "random_inspection_baseline": {
+            "type": "object",
+            "title": "Random Inspection Baseline"
+          }
+        },
+        "type": "object",
+        "required": [
+          "feeder_balance_baseline",
+          "proportional_allocation_baseline",
+          "random_inspection_baseline"
+        ],
+        "title": "Baselines"
+      },
+      "Body_close_ticket_api_v1_tickets__ticket_id__close_post": {
+        "properties": {
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "verification_run_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verification Run Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "reason"
+        ],
+        "title": "Body_close_ticket_api_v1_tickets__ticket_id__close_post"
+      },
+      "Body_intervene_api_v1_tickets__ticket_id__intervention_post": {
+        "properties": {
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "reason"
+        ],
+        "title": "Body_intervene_api_v1_tickets__ticket_id__intervention_post"
+      },
+      "Body_reopen_ticket_api_v1_tickets__ticket_id__reopen_post": {
+        "properties": {
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "reason"
+        ],
+        "title": "Body_reopen_ticket_api_v1_tickets__ticket_id__reopen_post"
+      },
+      "Body_upload_evidence_api_v1_tickets__ticket_id__evidence_post": {
+        "properties": {
+          "evidence_type": {
+            "type": "string",
+            "title": "Evidence Type",
+            "default": "PHOTO"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "file": {
+            "type": "string",
+            "format": "binary",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_upload_evidence_api_v1_tickets__ticket_id__evidence_post"
+      },
+      "Coverage": {
+        "properties": {
+          "empirical_90_interval_coverage": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Empirical 90 Interval Coverage"
+          },
+          "error_vs_metering_coverage": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Error Vs Metering Coverage"
+          },
+          "ground_truth_available": {
+            "type": "boolean",
+            "title": "Ground Truth Available"
+          }
+        },
+        "type": "object",
+        "required": [
+          "empirical_90_interval_coverage",
+          "error_vs_metering_coverage",
+          "ground_truth_available"
+        ],
+        "title": "Coverage"
+      },
+      "DataQualityRead": {
+        "properties": {
+          "feeder_id": {
+            "type": "string",
+            "title": "Feeder Id"
+          },
+          "record_count": {
+            "type": "integer",
+            "title": "Record Count"
+          },
+          "missing_value_counts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Missing Value Counts",
+            "default": {}
+          },
+          "missing_value_percentage": {
+            "type": "number",
+            "title": "Missing Value Percentage"
+          },
+          "invalid_records": {
+            "type": "integer",
+            "title": "Invalid Records"
+          },
+          "duplicate_records": {
+            "type": "integer",
+            "title": "Duplicate Records"
+          },
+          "billing_alignment_status": {
+            "type": "string",
+            "title": "Billing Alignment Status"
+          },
+          "estimated_bill_count": {
+            "type": "integer",
+            "title": "Estimated Bill Count"
+          },
+          "catch_up_bill_count": {
+            "type": "integer",
+            "title": "Catch Up Bill Count"
+          },
+          "mapping_issue_count": {
+            "type": "integer",
+            "title": "Mapping Issue Count"
+          },
+          "dtr_metering_coverage_pct": {
+            "type": "number",
+            "title": "Dtr Metering Coverage Pct"
+          },
+          "quality_score": {
+            "type": "number",
+            "title": "Quality Score"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings",
+            "default": []
+          },
+          "run_id": {
+            "type": "string",
+            "title": "Run Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "feeder_id",
+          "record_count",
+          "missing_value_percentage",
+          "invalid_records",
+          "duplicate_records",
+          "billing_alignment_status",
+          "estimated_bill_count",
+          "catch_up_bill_count",
+          "mapping_issue_count",
+          "dtr_metering_coverage_pct",
+          "quality_score",
+          "run_id"
+        ],
+        "title": "DataQualityRead"
+      },
+      "Demo": {
+        "properties": {
+          "demo_mode": {
+            "type": "boolean",
+            "title": "Demo Mode"
+          },
+          "dataset_mode": {
+            "type": "string",
+            "title": "Dataset Mode"
+          },
+          "integration_mode": {
+            "type": "string",
+            "title": "Integration Mode"
+          },
+          "is_mock": {
+            "type": "boolean",
+            "title": "Is Mock"
+          },
+          "demo_seed": {
+            "type": "integer",
+            "title": "Demo Seed"
+          }
+        },
+        "type": "object",
+        "required": [
+          "demo_mode",
+          "dataset_mode",
+          "integration_mode",
+          "is_mock",
+          "demo_seed"
+        ],
+        "title": "Demo"
+      },
+      "EvaluationRead": {
+        "properties": {
+          "transformer_input_mae_kwh": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transformer Input Mae Kwh"
+          },
+          "transformer_input_rmse_kwh": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transformer Input Rmse Kwh"
+          },
+          "empirical_90_interval_coverage": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Empirical 90 Interval Coverage"
+          },
+          "precision_at_k": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "number"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Precision At K"
+          },
+          "inspection_hit_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Inspection Hit Rate"
+          },
+          "meter_placement_gain": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Meter Placement Gain"
+          },
+          "error_vs_metering_coverage": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Error Vs Metering Coverage",
+            "default": []
+          },
+          "feeder_balance_baseline": {
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Feeder Balance Baseline"
+          },
+          "proportional_allocation_baseline": {
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Proportional Allocation Baseline"
+          },
+          "random_inspection_baseline": {
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Random Inspection Baseline"
+          },
+          "sample_counts": {
+            "type": "object",
+            "title": "Sample Counts",
+            "default": {}
+          },
+          "evaluation_dataset_id": {
+            "type": "string",
+            "title": "Evaluation Dataset Id"
+          },
+          "evaluation_period": {
+            "type": "object",
+            "title": "Evaluation Period"
+          },
+          "metric_units": {
+            "type": "object",
+            "title": "Metric Units",
+            "default": {}
+          },
+          "ground_truth_available": {
+            "type": "boolean",
+            "title": "Ground Truth Available"
+          },
+          "is_mock": {
+            "type": "boolean",
+            "title": "Is Mock"
+          },
+          "provenance": {
+            "type": "string",
+            "title": "Provenance"
+          }
+        },
+        "type": "object",
+        "required": [
+          "evaluation_dataset_id",
+          "evaluation_period",
+          "ground_truth_available",
+          "is_mock",
+          "provenance"
+        ],
+        "title": "EvaluationRead"
+      },
+      "Explanation": {
+        "properties": {
+          "dtr_id": {
+            "type": "string",
+            "title": "Dtr Id"
+          },
+          "cause_hypotheses": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Cause Hypotheses"
+          },
+          "explanations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Explanations"
+          }
+        },
+        "type": "object",
+        "required": [
+          "dtr_id",
+          "cause_hypotheses",
+          "explanations"
+        ],
+        "title": "Explanation"
+      },
+      "FeederRead": {
+        "properties": {
+          "feeder_id": {
+            "type": "string",
+            "title": "Feeder Id"
+          },
+          "feeder_name": {
+            "type": "string",
+            "title": "Feeder Name"
+          },
+          "division": {
+            "type": "string",
+            "title": "Division"
+          },
+          "subdivision": {
+            "type": "string",
+            "title": "Subdivision"
+          },
+          "analysis_start": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Analysis Start"
+          },
+          "analysis_end": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Analysis End"
+          },
+          "input_energy_kwh": {
+            "type": "number",
+            "title": "Input Energy Kwh"
+          },
+          "billed_energy_kwh": {
+            "type": "number",
+            "title": "Billed Energy Kwh"
+          },
+          "billing_efficiency_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Billing Efficiency Pct"
+          },
+          "collection_efficiency_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Collection Efficiency Pct"
+          },
+          "atc_loss_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Atc Loss Pct"
+          },
+          "technical_loss_kwh": {
+            "type": "number",
+            "title": "Technical Loss Kwh"
+          },
+          "legitimate_unmetered_energy_kwh": {
+            "type": "number",
+            "title": "Legitimate Unmetered Energy Kwh"
+          },
+          "unresolved_energy_kwh": {
+            "type": "number",
+            "title": "Unresolved Energy Kwh"
+          },
+          "dtr_count": {
+            "type": "integer",
+            "title": "Dtr Count"
+          },
+          "metered_dtr_count": {
+            "type": "integer",
+            "title": "Metered Dtr Count"
+          },
+          "dtr_metering_coverage_pct": {
+            "type": "number",
+            "title": "Dtr Metering Coverage Pct"
+          },
+          "risk_level": {
+            "type": "string",
+            "title": "Risk Level"
+          },
+          "rank": {
+            "type": "integer",
+            "title": "Rank"
+          },
+          "trend": {
+            "type": "string",
+            "title": "Trend",
+            "default": "STABLE"
+          },
+          "data_quality_score": {
+            "type": "number",
+            "title": "Data Quality Score"
+          },
+          "run_id": {
+            "type": "string",
+            "title": "Run Id"
+          },
+          "ranking_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ranking Score"
+          },
+          "ranking_basis": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ranking Basis"
+          },
+          "ranking_factors": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "number"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ranking Factors"
+          }
+        },
+        "type": "object",
+        "required": [
+          "feeder_id",
+          "feeder_name",
+          "division",
+          "subdivision",
+          "analysis_start",
+          "analysis_end",
+          "input_energy_kwh",
+          "billed_energy_kwh",
+          "technical_loss_kwh",
+          "legitimate_unmetered_energy_kwh",
+          "unresolved_energy_kwh",
+          "dtr_count",
+          "metered_dtr_count",
+          "dtr_metering_coverage_pct",
+          "risk_level",
+          "rank",
+          "data_quality_score",
+          "run_id"
+        ],
+        "title": "FeederRead"
+      },
+      "FindingRead": {
+        "properties": {
+          "finding_id": {
+            "type": "string",
+            "title": "Finding Id"
+          },
+          "run_id": {
+            "type": "string",
+            "title": "Run Id"
+          },
+          "feeder_id": {
+            "type": "string",
+            "title": "Feeder Id"
+          },
+          "dtr_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dtr Id"
+          },
+          "group_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Group Id"
+          },
+          "cause_category": {
+            "type": "string",
+            "title": "Cause Category"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "confidence": {
+            "type": "number",
+            "title": "Confidence"
+          },
+          "energy_kwh": {
+            "type": "number",
+            "title": "Energy Kwh"
+          },
+          "conservative_energy_kwh": {
+            "type": "number",
+            "title": "Conservative Energy Kwh"
+          },
+          "assigned_team": {
+            "type": "string",
+            "title": "Assigned Team"
+          },
+          "priority": {
+            "type": "integer",
+            "title": "Priority"
+          },
+          "supporting_evidence": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Supporting Evidence",
+            "default": []
+          },
+          "explanation": {
+            "type": "string",
+            "title": "Explanation",
+            "default": ""
+          },
+          "analysis_start": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Analysis Start"
+          },
+          "analysis_end": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Analysis End"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "is_mock": {
+            "type": "boolean",
+            "title": "Is Mock",
+            "default": true
+          },
+          "source_module": {
+            "type": "string",
+            "title": "Source Module",
+            "default": "mock-ai"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit"
+          },
+          "observed": {
+            "type": "boolean",
+            "title": "Observed",
+            "default": false
+          },
+          "quality_valid": {
+            "type": "boolean",
+            "title": "Quality Valid",
+            "default": false
+          },
+          "gap_lower_kwh": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gap Lower Kwh"
+          },
+          "gap_upper_kwh": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gap Upper Kwh"
+          },
+          "attribution_limit_kwh": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Attribution Limit Kwh"
+          },
+          "observation_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observation Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "finding_id",
+          "run_id",
+          "feeder_id",
+          "cause_category",
+          "description",
+          "confidence",
+          "energy_kwh",
+          "conservative_energy_kwh",
+          "assigned_team",
+          "priority",
+          "analysis_start",
+          "analysis_end",
+          "created_at"
+        ],
+        "title": "FindingRead"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Health": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "database": {
+            "type": "string",
+            "title": "Database"
+          },
+          "integration_mode": {
+            "type": "string",
+            "title": "Integration Mode"
+          },
+          "is_mock": {
+            "type": "boolean",
+            "title": "Is Mock"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "version",
+          "database",
+          "integration_mode",
+          "is_mock"
+        ],
+        "title": "Health"
+      },
+      "InspectionRead": {
+        "properties": {
+          "rank": {
+            "type": "integer",
+            "title": "Rank"
+          },
+          "finding_id": {
+            "type": "string",
+            "title": "Finding Id"
+          },
+          "feeder_id": {
+            "type": "string",
+            "title": "Feeder Id"
+          },
+          "dtr_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dtr Id"
+          },
+          "conservative_recoverable_energy_kwh": {
+            "type": "number",
+            "title": "Conservative Recoverable Energy Kwh"
+          },
+          "tariff_inr_per_kwh": {
+            "type": "number",
+            "title": "Tariff Inr Per Kwh"
+          },
+          "recovery_probability": {
+            "type": "number",
+            "title": "Recovery Probability"
+          },
+          "inspection_cost_inr": {
+            "type": "number",
+            "title": "Inspection Cost Inr"
+          },
+          "expected_net_value_inr": {
+            "type": "number",
+            "title": "Expected Net Value Inr"
+          },
+          "recommendation": {
+            "type": "string",
+            "title": "Recommendation"
+          },
+          "abstain_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Abstain Reason"
+          },
+          "run_id": {
+            "type": "string",
+            "title": "Run Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rank",
+          "finding_id",
+          "feeder_id",
+          "conservative_recoverable_energy_kwh",
+          "tariff_inr_per_kwh",
+          "recovery_probability",
+          "inspection_cost_inr",
+          "expected_net_value_inr",
+          "recommendation",
+          "run_id"
+        ],
+        "title": "InspectionRead"
+      },
+      "LoginRequest": {
+        "properties": {
+          "username": {
+            "type": "string",
+            "title": "Username"
+          },
+          "password": {
+            "type": "string",
+            "title": "Password"
+          }
+        },
+        "type": "object",
+        "required": [
+          "username",
+          "password"
+        ],
+        "title": "LoginRequest"
+      },
+      "Manifest": {
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "title": "Run Id"
+          },
+          "schema_version": {
+            "type": "string",
+            "title": "Schema Version"
+          },
+          "files": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Artifact"
+            },
+            "type": "object",
+            "title": "Files"
+          },
+          "manifest_sha256": {
+            "type": "string",
+            "title": "Manifest Sha256"
+          },
+          "manifest_file_sha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Manifest File Sha256"
+          }
+        },
+        "type": "object",
+        "required": [
+          "run_id",
+          "schema_version",
+          "files",
+          "manifest_sha256"
+        ],
+        "title": "Manifest"
+      },
+      "Meta": {
+        "properties": {
+          "duplicate": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duplicate"
+          },
+          "run_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Run Id"
+          },
+          "dataset_mode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dataset Mode"
+          },
+          "integration_mode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Integration Mode"
+          },
+          "is_mock": {
+            "type": "boolean",
+            "title": "Is Mock",
+            "default": false
+          },
+          "schema_version": {
+            "type": "string",
+            "title": "Schema Version",
+            "default": "1.0"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page"
+          },
+          "page_size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page Size"
+          },
+          "total": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total"
+          },
+          "total_pages": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Pages"
+          }
+        },
+        "type": "object",
+        "title": "Meta"
+      },
+      "MeterNextRead": {
+        "properties": {
+          "rank": {
+            "type": "integer",
+            "title": "Rank"
+          },
+          "dtr_id": {
+            "type": "string",
+            "title": "Dtr Id"
+          },
+          "feeder_id": {
+            "type": "string",
+            "title": "Feeder Id"
+          },
+          "current_uncertainty_width_kwh": {
+            "type": "number",
+            "title": "Current Uncertainty Width Kwh"
+          },
+          "expected_uncertainty_reduction_kwh": {
+            "type": "number",
+            "title": "Expected Uncertainty Reduction Kwh"
+          },
+          "estimated_meter_cost_inr": {
+            "type": "number",
+            "title": "Estimated Meter Cost Inr"
+          },
+          "uncertainty_reduction_per_rupee": {
+            "type": "number",
+            "title": "Uncertainty Reduction Per Rupee"
+          },
+          "rationale": {
+            "type": "string",
+            "title": "Rationale"
+          },
+          "run_id": {
+            "type": "string",
+            "title": "Run Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rank",
+          "dtr_id",
+          "feeder_id",
+          "current_uncertainty_width_kwh",
+          "expected_uncertainty_reduction_kwh",
+          "estimated_meter_cost_inr",
+          "uncertainty_reduction_per_rupee",
+          "rationale",
+          "run_id"
+        ],
+        "title": "MeterNextRead"
+      },
+      "PipelineRunRead": {
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "title": "Run Id"
+          },
+          "dataset_mode": {
+            "type": "string",
+            "title": "Dataset Mode"
+          },
+          "integration_mode": {
+            "type": "string",
+            "title": "Integration Mode"
+          },
+          "dataset_version": {
+            "type": "string",
+            "title": "Dataset Version"
+          },
+          "dataset_hash": {
+            "type": "string",
+            "title": "Dataset Hash"
+          },
+          "schema_version": {
+            "type": "string",
+            "title": "Schema Version"
+          },
+          "module_versions": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Module Versions"
+          },
+          "analysis_start": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Analysis Start"
+          },
+          "analysis_end": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Analysis End"
+          },
+          "status": {
+            "$ref": "#/components/schemas/PipelineStatus"
+          },
+          "current_stage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Stage"
+          },
+          "progress_pct": {
+            "type": "number",
+            "title": "Progress Pct"
+          },
+          "started_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Started At"
+          },
+          "completed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completed At"
+          },
+          "error_message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Message"
+          },
+          "output_manifest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Manifest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "created_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created By"
+          }
+        },
+        "type": "object",
+        "required": [
+          "run_id",
+          "dataset_mode",
+          "integration_mode",
+          "dataset_version",
+          "dataset_hash",
+          "schema_version",
+          "module_versions",
+          "analysis_start",
+          "analysis_end",
+          "status",
+          "current_stage",
+          "progress_pct",
+          "started_at",
+          "completed_at",
+          "error_message",
+          "output_manifest",
+          "created_by"
+        ],
+        "title": "PipelineRunRead"
+      },
+      "PipelineRunRequest": {
+        "properties": {
+          "dataset_mode": {
+            "type": "string",
+            "title": "Dataset Mode",
+            "default": "simulated"
+          },
+          "integration_mode": {
+            "type": "string",
+            "title": "Integration Mode",
+            "default": "mock"
+          },
+          "dataset_version": {
+            "type": "string",
+            "title": "Dataset Version",
+            "default": "demo-1.0"
+          },
+          "analysis_start": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Analysis Start"
+          },
+          "analysis_end": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Analysis End"
+          },
+          "seed": {
+            "type": "integer",
+            "title": "Seed",
+            "default": 42
+          }
+        },
+        "type": "object",
+        "title": "PipelineRunRequest"
+      },
+      "PipelineStatus": {
+        "type": "string",
+        "enum": [
+          "PENDING",
+          "RUNNING",
+          "COMPLETED",
+          "FAILED",
+          "CANCELLED"
+        ],
+        "title": "PipelineStatus"
+      },
+      "Queue": {
+        "properties": {
+          "finding": {
+            "$ref": "#/components/schemas/FindingRead"
+          },
+          "ticket": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Summary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "finding",
+          "ticket"
+        ],
+        "title": "Queue"
+      },
+      "Summary": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "ticket_number": {
+            "type": "string",
+            "title": "Ticket Number"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "ticket_number",
+          "status"
+        ],
+        "title": "Summary"
+      },
+      "Team": {
+        "type": "string",
+        "enum": [
+          "DESK",
+          "ENGINEERING",
+          "REGISTRY",
+          "VIGILANCE"
+        ],
+        "title": "Team"
+      },
+      "TicketCreate": {
+        "properties": {
+          "feeder_id": {
+            "type": "string",
+            "title": "Feeder Id"
+          },
+          "dtr_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dtr Id"
+          },
+          "group_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Group Id"
+          },
+          "owner_team": {
+            "$ref": "#/components/schemas/Team"
+          },
+          "finding_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finding Id"
+          },
+          "priority": {
+            "type": "integer",
+            "title": "Priority",
+            "default": 3
+          },
+          "baseline_gap_kwh": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Baseline Gap Kwh",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "feeder_id",
+          "owner_team"
+        ],
+        "title": "TicketCreate"
+      },
+      "TicketRead": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "ticket_number": {
+            "type": "string",
+            "title": "Ticket Number"
+          },
+          "stable_case_key": {
+            "type": "string",
+            "title": "Stable Case Key"
+          },
+          "feeder_id": {
+            "type": "string",
+            "title": "Feeder Id"
+          },
+          "dtr_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dtr Id"
+          },
+          "group_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Group Id"
+          },
+          "owner_team": {
+            "type": "string",
+            "title": "Owner Team"
+          },
+          "assigned_user_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assigned User Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "priority": {
+            "type": "integer",
+            "title": "Priority"
+          },
+          "baseline_gap_kwh": {
+            "type": "number",
+            "title": "Baseline Gap Kwh"
+          },
+          "latest_gap_kwh": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latest Gap Kwh"
+          },
+          "attached_energy_kwh": {
+            "type": "number",
+            "title": "Attached Energy Kwh"
+          },
+          "verified_gap_reduction_kwh": {
+            "type": "number",
+            "title": "Verified Gap Reduction Kwh"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          },
+          "intervention_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Intervention At"
+          },
+          "closed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Closed At"
+          },
+          "closure_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Closure Reason"
+          },
+          "baseline_run_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Baseline Run Id"
+          },
+          "verification_run_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verification Run Id"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "ticket_number",
+          "stable_case_key",
+          "feeder_id",
+          "dtr_id",
+          "group_id",
+          "owner_team",
+          "assigned_user_id",
+          "status",
+          "priority",
+          "baseline_gap_kwh",
+          "latest_gap_kwh",
+          "attached_energy_kwh",
+          "verified_gap_reduction_kwh",
+          "created_at",
+          "updated_at",
+          "intervention_at",
+          "closed_at",
+          "closure_reason",
+          "baseline_run_id",
+          "verification_run_id",
+          "version"
+        ],
+        "title": "TicketRead"
+      },
+      "TicketUpdate": {
+        "properties": {
+          "version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status"
+          },
+          "assigned_user_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assigned User Id"
+          },
+          "priority": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Priority"
+          },
+          "closure_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Closure Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "TicketUpdate"
+      },
+      "Token": {
+        "properties": {
+          "access_token": {
+            "type": "string",
+            "title": "Access Token"
+          },
+          "token_type": {
+            "type": "string",
+            "title": "Token Type"
+          },
+          "expires_in_minutes": {
+            "type": "integer",
+            "title": "Expires In Minutes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "access_token",
+          "token_type",
+          "expires_in_minutes"
+        ],
+        "title": "Token"
+      },
+      "TransformerRead": {
+        "properties": {
+          "dtr_id": {
+            "type": "string",
+            "title": "Dtr Id"
+          },
+          "feeder_id": {
+            "type": "string",
+            "title": "Feeder Id"
+          },
+          "dtr_name": {
+            "type": "string",
+            "title": "Dtr Name"
+          },
+          "capacity_kva": {
+            "type": "number",
+            "title": "Capacity Kva"
+          },
+          "metering_status": {
+            "type": "string",
+            "title": "Metering Status"
+          },
+          "input_energy_source": {
+            "type": "string",
+            "enum": [
+              "MEASURED",
+              "ESTIMATED",
+              "GROUP_ESTIMATED",
+              "UNAVAILABLE"
+            ],
+            "title": "Input Energy Source"
+          },
+          "measured_input_energy_kwh": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Measured Input Energy Kwh"
+          },
+          "estimated_input_energy_kwh": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimated Input Energy Kwh"
+          },
+          "lower_bound_kwh": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lower Bound Kwh"
+          },
+          "upper_bound_kwh": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Upper Bound Kwh"
+          },
+          "interval_confidence": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Interval Confidence"
+          },
+          "billed_energy_kwh": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Billed Energy Kwh"
+          },
+          "technical_loss_kwh": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Technical Loss Kwh"
+          },
+          "legitimate_unmetered_energy_kwh": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Legitimate Unmetered Energy Kwh"
+          },
+          "proration_uncertainty_kwh": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Proration Uncertainty Kwh"
+          },
+          "conservative_excess_energy_kwh": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Conservative Excess Energy Kwh"
+          },
+          "resolvability_status": {
+            "type": "string",
+            "enum": [
+              "RESOLVABLE",
+              "GROUP_RESOLVABLE",
+              "NOT_RESOLVABLE"
+            ],
+            "title": "Resolvability Status"
+          },
+          "resolvability_reason": {
+            "type": "string",
+            "title": "Resolvability Reason"
+          },
+          "group_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Group Id"
+          },
+          "risk_score": {
+            "type": "number",
+            "title": "Risk Score"
+          },
+          "risk_level": {
+            "type": "string",
+            "title": "Risk Level"
+          },
+          "assigned_team": {
+            "type": "string",
+            "title": "Assigned Team"
+          },
+          "cause_hypotheses": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Cause Hypotheses",
+            "default": []
+          },
+          "explanations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Explanations",
+            "default": []
+          },
+          "latitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latitude"
+          },
+          "longitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Longitude"
+          },
+          "analysis_start": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Analysis Start"
+          },
+          "analysis_end": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Analysis End"
+          },
+          "run_id": {
+            "type": "string",
+            "title": "Run Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "dtr_id",
+          "feeder_id",
+          "dtr_name",
+          "capacity_kva",
+          "metering_status",
+          "input_energy_source",
+          "resolvability_status",
+          "resolvability_reason",
+          "risk_score",
+          "risk_level",
+          "assigned_team",
+          "analysis_start",
+          "analysis_end",
+          "run_id"
+        ],
+        "title": "TransformerRead"
+      },
+      "Trend": {
+        "properties": {
+          "analysis_start": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Analysis Start"
+          },
+          "analysis_end": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Analysis End"
+          },
+          "atc_loss_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Atc Loss Pct"
+          },
+          "trend": {
+            "type": "string",
+            "title": "Trend"
+          },
+          "run_id": {
+            "type": "string",
+            "title": "Run Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "analysis_start",
+          "analysis_end",
+          "atc_loss_pct",
+          "trend",
+          "run_id"
+        ],
+        "title": "Trend"
+      },
+      "UserRead": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "username": {
+            "type": "string",
+            "title": "Username"
+          },
+          "role": {
+            "type": "string",
+            "title": "Role"
+          },
+          "team": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Team"
+          },
+          "is_active": {
+            "type": "boolean",
+            "title": "Is Active"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "username",
+          "role",
+          "team",
+          "is_active"
+        ],
+        "title": "UserRead"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}
