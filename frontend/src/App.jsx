@@ -61,14 +61,14 @@ function App() {
 
         <div className="sidebar-footer">
           <b>Offline-ready system</b>
-          <small>Demonstration workspace</small>
+          <small>Energy Operations Workspace</small>
         </div>
       </aside>
 
       <main className="main">
         <header>
           <span>GridSight / {page}</span>
-          <span className="demo-label">● SIMULATED DATA</span>
+          <span className="demo-label">GRID ANALYSIS</span>
         </header>
 
         <section className="content">
@@ -78,7 +78,7 @@ function App() {
               <h1>{page === "Overview" ? "Energy Intelligence Overview" : page}</h1>
               <p>Distribution loss monitoring and operational intelligence.</p>
             </div>
-            <span className="demo-tag">DEMO MODE</span>
+            <span className="demo-tag">ENERGY INSIGHTS</span>
           </div>
 
           {page === "Overview" && (
@@ -93,14 +93,14 @@ function App() {
                   <div className="card kpi" key={label}>
                     <p>{label}</p>
                     <h2>{value}</h2>
-                    <small>Illustrative demo value</small>
+                    <small>Pipeline analysis result</small>
                   </div>
                 ))}
               </div>
 
               <div className="card">
                 <h3>Feeder Priority Ranking</h3>
-                <p className="muted">Illustrative distribution loss indicators</p>
+                <p className="muted">Feeder metrics returned by the backend</p>
                 <table>
                   <thead>
                     <tr>
@@ -251,7 +251,7 @@ function App() {
           {page === "Evaluation" && (
             <div className="card">
               <h3>Model Evaluation</h3>
-              <p className="muted">Illustrative placeholder results – not measured performance.</p>
+              <p className="muted">Sample evaluation metrics · Not measured performance.</p>
               <table>
                 <thead><tr><th>Model</th><th>Interval coverage</th><th>Precision @ 5</th><th>MAE</th></tr></thead>
                 <tbody>
@@ -288,7 +288,7 @@ function App() {
             </div>
           )}
 
-          <footer>GridSight · Demonstration prototype · Synthetic data only</footer>
+          <footer>GridSight · Synthetic dataset</footer>
         </section>
       </main>
     </div>
